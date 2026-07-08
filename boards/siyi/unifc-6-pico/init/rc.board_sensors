@@ -1,0 +1,22 @@
+#!/bin/sh
+#
+#------------------------------------------------------------------------------
+
+board_adc start
+
+# SPI4 上的 ICM45686，方向：PITCH 180_YAW 180
+#icm45686 -s -R 4 -C 32768  start
+icm45686 -s -R 4 start
+# SPI1 上的 BMI088，方向：roll 180 YAW 90
+bmi088 -s -A -R 10 start
+bmi088 -s -G -R 10 start
+
+ist8310 -I -R 6 start
+
+icp201xx -I -a 0x63 start
+icp201xx -X -a 0x64 start
+
+#pwm voltage 3.3V/5V switch
+pwm_voltage_apply
+
+netman update
