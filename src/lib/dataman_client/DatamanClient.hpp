@@ -43,6 +43,9 @@
 
 using namespace time_literals;
 
+class DatamanClientTestPeer;
+class DatamanCacheTestPeer;
+
 class DatamanClient
 {
 public:
@@ -155,6 +158,7 @@ public:
 	void abortCurrentOperation();
 
 private:
+	friend class DatamanClientTestPeer;
 
 	enum class State {
 		Idle,
@@ -281,6 +285,7 @@ public:
 	int size() const { return _num_items; }
 
 private:
+	friend class DatamanCacheTestPeer;
 
 	enum class State {
 		Idle,
@@ -303,6 +308,7 @@ private:
 	uint32_t _update_index{0};	///< index for tracking last index used by update function
 	uint32_t _item_counter{0};	///< number of items to process with update function
 	uint32_t _num_items{0};		///< number of items that cache can store
+	uint32_t _search_hint{0};	///< slot of the last loadWait hit, speeds up sequential lookups
 
 	DatamanClient _client{};
 
