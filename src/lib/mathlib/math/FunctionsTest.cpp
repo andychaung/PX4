@@ -250,3 +250,21 @@ TEST(FunctionsTest, isFiniteVector3f)
 	EXPECT_FALSE(isFinite(matrix::Vector3f(NAN, NAN, 0.f)));
 	EXPECT_FALSE(isFinite(matrix::Vector3f(NAN, NAN, NAN)));
 }
+
+
+TEST(FunctionsTest, sqrt_linearEdges)
+{
+	// pin sqrt_linear corner and linear regions (single-arg API)
+	EXPECT_FLOAT_EQ(sqrt_linear(0.f), 0.f);
+	EXPECT_FLOAT_EQ(sqrt_linear(1.f), 1.f);
+	EXPECT_FLOAT_EQ(sqrt_linear(-1.f), 0.f);
+	EXPECT_NEAR(sqrt_linear(0.25f), 0.5f, 1e-6f);
+	EXPECT_FLOAT_EQ(sqrt_linear(4.f), 4.f);
+}
+
+TEST(FunctionsTest, lerpEndpoints)
+{
+	EXPECT_FLOAT_EQ(lerp(0.f, 10.f, 0.f), 0.f);
+	EXPECT_FLOAT_EQ(lerp(0.f, 10.f, 1.f), 10.f);
+	EXPECT_NEAR(lerp(-5.f, 5.f, 0.5f), 0.f, 1e-6f);
+}
